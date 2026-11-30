@@ -4,31 +4,215 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AGRAHARI PAINTS AND HARDWARE STORE | Bhadaura, Ghazipur</title>
-  <meta name="description" content="Trusted building materials, paints, Kajaria & Ultrageo tiles, granite, sanitaryware, pipes, and doors showroom in Bhadaura, Ghazipur since 1996." />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
-    .tab-active { background-color: #1e3a8a; color: #ffffff; border-color: #1e3a8a; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.5; }
+    a { text-decoration: none; }
+    .topbar { background: #0f172a; color: #f8fafc; font-size: 12px; padding: 8px 16px; text-align: center; }
+    .navbar { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 14px 16px; position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 16px; font-weight: 800; color: #0f172a; line-height: 1.2; }
+    .brand span { display: block; font-size: 11px; font-weight: 600; color: #ea580c; }
+    .nav-btn { background: #16a34a; color: #fff; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 8px; }
+    .hero { background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #ffffff; padding: 36px 16px; text-align: center; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 14px; color: #fde047; }
+    .hero h1 { font-size: 26px; font-weight: 800; margin-bottom: 10px; line-height: 1.25; }
+    .hero p { font-size: 14px; color: #cbd5e1; max-width: 640px; margin: 0 auto 22px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .btn { padding: 12px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; display: inline-block; }
+    .btn-wa { background: #22c55e; color: #ffffff; }
+    .btn-call { background: #ea580c; color: #ffffff; }
+    .btn-map { background: #ffffff; color: #0f172a; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 28px 16px; }
+    .sec-title { font-size: 21px; font-weight: 800; color: #0f172a; margin-bottom: 6px; text-align: center; }
+    .sec-sub { font-size: 13px; color: #64748b; text-align: center; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
+    .tag { display: inline-block; background: #eff6ff; color: #1d4ed8; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px; margin-bottom: 8px; }
+    .card h3 { font-size: 17px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: #475569; margin-bottom: 14px; }
+    .card-wa { display: block; text-align: center; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; padding: 9px; border-radius: 8px; font-size: 13px; font-weight: 700; }
+    .review-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+    .rev-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .rev-name { font-weight: 700; font-size: 15px; color: #0f172a; }
+    .stars { color: #f59e0b; font-size: 14px; letter-spacing: 1px; }
+    .rev-text { font-size: 13.5px; color: #334155; margin-bottom: 10px; }
+    .owner-reply { background: #f8fafc; border-left: 3px solid #1d4ed8; padding: 10px 12px; border-radius: 0 8px 8px 0; font-size: 12.5px; color: #475569; }
+    .owner-reply strong { display: block; color: #1e3a8a; margin-bottom: 2px; font-size: 12px; }
+    .quote-box { background: #1e293b; color: #ffffff; border-radius: 16px; padding: 22px 18px; margin-top: 10px; }
+    .quote-box h2 { font-size: 20px; margin-bottom: 6px; }
+    .quote-box p { font-size: 13px; color: #cbd5e1; margin-bottom: 14px; }
+    .input { width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #ffffff; font-size: 14px; margin-bottom: 10px; }
+    .submit-btn { width: 100%; background: #22c55e; color: #ffffff; border: none; padding: 13px; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .info-bar { background: #ffffff; border-top: 1px solid #e2e8f0; padding: 24px 16px; margin-top: 24px; }
+    .info-grid { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; font-size: 13.5px; }
+    .info-grid h4 { font-size: 15px; color: #0f172a; margin-bottom: 6px; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .social-pill { background: #f1f5f9; color: #0f172a; padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; border: 1px solid #cbd5e1; }
+    footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 16px; font-size: 12px; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body>
 
-  <!-- Top Bar -->
-  <div class="bg-blue-950 text-blue-100 text-xs py-2 px-4">
-    <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
-      <span>📍 Dakbangla Road Bypass, Near Railway Crossing, Bhadaura, Ghazipur (232333)</span>
-      <span>🕒 Open Daily: 8:00 AM – 7:00 PM | Est. 1996</span>
+  <div class="topbar">
+    📍 Dakbangla Road, Near Railway Crossing, Bhadaura, Ghazipur (232333) &nbsp;|&nbsp; ⏰ Open Daily: 8:00 AM – 7:00 PM
+  </div>
+
+  <header class="navbar">
+    <div class="brand">
+      AGRAHARI PAINTS & HARDWARE STORE
+      <span>Est. 1996 • Wholesale & Retail Showroom</span>
+    </div>
+    <a href="https://wa.me/919415365336?text=Hello%20Agrahari%20Paints%2C%20I%20want%20to%20enquire%20about%20rates." class="nav-btn">WhatsApp</a>
+  </header>
+
+  <section class="hero">
+    <div class="badge">⭐ 4.5 ★ Rated on Google (17 Verified Reviews)</div>
+    <h1>Complete Paints, Tiles, Granite & Hardware Showroom in Bhadaura</h1>
+    <p>Authorized Dealer of Asian Paints, JSW Paints, Nerolac, Kajaria Tiles, Ultrageo Tiles, Parryware Sanitaryware & Ashirvad Pipes.</p>
+    <div class="btn-group">
+      <a href="https://wa.me/919415365336?text=Hello%20Agrahari%20Paints%2C%20please%20share%20today%27s%20rates." class="btn btn-wa">💬 Ask Rate on WhatsApp</a>
+      <a href="tel:+919415365336" class="btn btn-call">📞 Call: 094153 65336</a>
+      <a href="https://maps.google.com/?q=AGRAHARI+PAINTS+AND+HARDWARE+STORE+Bhadaura+Ghazipur" target="_blank" class="btn btn-map">📍 Google Map</a>
+    </div>
+  </section>
+
+  <div class="container">
+    <h2 class="sec-title">Our Products & Top Brands</h2>
+    <p class="sec-sub">Genuine quality building materials at wholesale & retail prices with same-day local delivery</p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="tag">PAINTS & PUTTY</span>
+        <h3>Wall Paints, Primer & Putty</h3>
+        <p>Asian Paints, JSW Paints, Nerolac, British Paints & Soldier Paints. Interior/Exterior emulsions, Birla White & JK Wall Putty, waterproofing & POP channels.</p>
+        <a href="https://wa.me/919415365336?text=Hello%2C%20I%20want%20rates%20for%20Paints%20%26%20Wall%20Putty." class="card-wa">Ask Paint Rate on WhatsApp →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">TILES & GRANITE</span>
+        <h3>Kajaria & Ultrageo Tiles + Granite</h3>
+        <p>2x4 ft & 1x2 ft floor & wall tiles. Premium Granite slabs: River Black, Pearl Black, R Z Black, Cotton White, Lakha Red, Khalda Red & Paradiso Brown.</p>
+        <a href="https://wa.me/919415365336?text=Hello%2C%20I%20want%20rates%20for%20Tiles%20%26%20Granite." class="card-wa">Ask Tiles & Granite Rate →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">SANITARYWARE & FAUCETS</span>
+        <h3>Bathroom Fittings & Kitchen Sinks</h3>
+        <p>Parryware & Lycos sanitaryware (washbasins, western/Indian seats), Dyton & Vaygus designer CP faucets, showers & stainless steel kitchen sinks.</p>
+        <a href="https://wa.me/919415365336?text=Hello%2C%20I%20want%20rates%20for%20Sanitaryware%20%26%20Faucets." class="card-wa">Ask Sanitaryware Rate →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">PIPES & WATER TANKS</span>
+        <h3>Plumbing Pipes, Tanks & Fittings</h3>
+        <p>Ashirvad CPVC/UPVC pipes, Spider & Shiva boring pipes, SWR drainage pipes, and multi-layer ISI water storage tanks with complete fittings.</p>
+        <a href="https://wa.me/919415365336?text=Hello%2C%20I%20want%20rates%20for%20Pipes%20%26%20Water%20Tanks." class="card-wa">Ask Pipes & Tank Rate →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">DOORS & HARDWARE</span>
+        <h3>Designer Doors & Home Hardware</h3>
+        <p>Century & Greenleaf flush doors, laminated & PVC doors, door locks, handles, hinges, adhesives, and complete house construction hardware.</p>
+        <a href="https://wa.me/919415365336?text=Hello%2C%20I%20want%20rates%20for%20Doors%20%26%20Hardware." class="card-wa">Ask Doors & Hardware Rate →</a>
+      </div>
     </div>
   </div>
 
-  <!-- Navbar -->
-  <header class="bg-white/95 backdrop-blur sticky top-0 z-40 border-b border-slate-200 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+  <div class="container">
+    <h2 class="sec-title">Verified Google Customer Reviews</h2>
+    <p class="sec-sub">4.5 ★ Average Rating • What our customers in Bhadaura & Ghazipur say</p>
+
+    <div class="grid">
+      <div class="review-box">
+        <div class="rev-head"><span class="rev-name">Abhishek Sharma ji</span><span class="stars">★★★★★</span></div>
+        <p class="rev-text">"Genuine Kajaria dealer in Bhadaura market With Genuine Quality with huge showroom"</p>
+        <div class="owner-reply"><strong>Response from Owner:</strong>Thank you so much for your 5-star review and for sharing photos of our showroom, Abhishek Sharma ji! We are delighted to know you loved our genuine Kajaria tiles collection and showroom experience.</div>
+      </div>
+
+      <div class="review-box">
+        <div class="rev-head"><span class="rev-name">Altaf Raza</span><span class="stars">★★★★★</span></div>
+        <p class="rev-text">"Best granite shop in bhadaura with huge variety of granite colours depends on your choice with tiles brand like Kajaria and ultrageo tiles."</p>
+        <div class="owner-reply"><strong>Response from Owner:</strong>Thank you so much for your wonderful 5-star review, Altaf Raza ji! We are thrilled to hear that you loved our huge variety of granite colours along with Kajaria and Ultrageo tiles.</div>
+      </div>
+
+      <div class="review-box">
+        <div class="rev-head"><span class="rev-name">Munna Ram</span><span class="stars">★★★★★</span></div>
+        <p class="rev-text">"Best Door Shop in bhadaura with all variety. Dealer of Asian paints and kajaria tiles in bhadaura"</p>
+        <div class="owner-reply"><strong>Response from Owner:</strong>Thank you so much for your 5-star review, Munna Ram ji! We are delighted to know you loved our wide variety of doors, Asian Paints, and Kajaria tiles.</div>
+      </div>
+
+      <div class="review-box">
+        <div class="rev-head"><span class="rev-name">Rajat Sharma</span><span class="stars">★★★★★</span></div>
+        <p class="rev-text">"Best paint and tiles shop in bhadaura all building material related product available"</p>
+        <div class="owner-reply"><strong>Response from Owner:</strong>Thank you so much for your wonderful 5-star review, Rajat ji! Our goal is to keep every building material readily available under one roof in Bhadaura.</div>
+      </div>
+
+      <div class="review-box">
+        <div class="rev-head"><span class="rev-name">Ashwani Srivastava</span><span class="stars">★★★★★</span></div>
+        <p class="rev-text">"Very best place to purchase tiles paints and all building material goods. All salesperson are very polite in nature. must visit if you want to buy something related about buildings materials"</p>
+        <div class="owner-reply"><strong>Response from Owner:</strong>Thank you so much for the kind words, Ashwani! I will be sure to share your compliments with our polite team.</div>
+      </div>
+
+      <div class="review-box">
+        <div class="rev-head"><span class="rev-name">Kanha Agrahari</span><span class="stars">★★★★★</span></div>
+        <p class="rev-text">"Very good shop for hardware items and in very affordable price and the owner and staff are very good in behavior and helpful"</p>
+        <div class="owner-reply"><strong>Response from Owner:</strong>Hi Kanha, thank you so much for the 5-star review! We are delighted that you found our hardware and paint selection affordable and helpful.</div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:18px;">
+      <a href="https://search.google.com/local/writereview?placeid=ChIJ076F6k19kjkR5_s13K32_9I" target="_blank" class="btn btn-call">✍️ Write a Review on Google</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="quote-box">
+      <h2>Get Instant Estimate on WhatsApp</h2>
+      <p>अपना नाम, गाँव और ज़रूरत का सामान लिखें — सीधे WhatsApp पर रेट पाएं:</p>
+      <input type="text" id="custName" class="input" placeholder="Your Name / आपका नाम" />
+      <input type="text" id="custVillage" class="input" placeholder="Village / शहर (e.g., Bhadaura, Mania, Seorai)" />
+      <input type="text" id="custItems" class="input" placeholder="Items needed (e.g., Asian Paints 20L, Kajaria Tiles, Pipe)" />
+      <button onclick="sendWhatsApp()" class="submit-btn">Send Estimate Request on WhatsApp →</button>
+    </div>
+  </div>
+
+  <div class="info-bar">
+    <div class="info-grid">
       <div>
-        <h1 class="text-base sm:text-xl font-extrabold text-blue-950 tracking-tight leading-tight">
-          AGRAHARI PAINTS & HARDWARE STORE
-        </h1>
-        <p class="text-xs text-slate-500 font-
+        <h4>📍 Store Address</h4>
+        <p>Dakbangla Road, Near Railway Crossing, Bhadaura, Ghazipur, Uttar Pradesh – 232333</p>
+      </div>
+      <div>
+        <h4>📞 Contact Numbers</h4>
+        <p>094153 65336<br>070072 22368<br>088740 77026</p>
+      </div>
+      <div>
+        <h4>💳 Accepted Payments</h4>
+        <p>Google Pay / UPI, Debit Cards, Credit Cards, NFC Mobile Pay & Cash. Same-Day Delivery Available.</p>
+      </div>
+      <div>
+        <h4>🌐 Connect With Us</h4>
+        <div class="social-links">
+          <a href="https://wa.me/919415365336" target="_blank" class="social-pill">WhatsApp</a>
+          <a href="https://www.instagram.com/agrahari_paint/" target="_blank" class="social-pill">Instagram</a>
+          <a href="https://www.facebook.com/profile.php?id=100070020973412" target="_blank" class="social-pill">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 AGRAHARI PAINTS AND HARDWARE STORE • Bhadaura, Ghazipur (UP)
+  </footer>
+
+  <script>
+    function sendWhatsApp() {
+      var name = document.getElementById("custName").value || "Customer";
+      var village = document.getElementById("custVillage").value || "Bhadaura";
+      var items = document.getElementById("custItems").value || "Building Materials";
+      var msg = "Hello AGRAHARI PAINTS AND HARDWARE STORE,%0AName: " + encodeURIComponent(name) + "%0AVillage: " + encodeURIComponent(village) + "%0AItems Needed: " + encodeURIComponent(items) + "%0APlease share best rates.";
+      window.open("https://wa.me/919415365336?text=" + msg, "_blank");
+    }
+  </script>
+</body>
+</html>
